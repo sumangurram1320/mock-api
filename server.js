@@ -1,29 +1,56 @@
-const jsonServer = require("json-server");
+const express = require("express");
+const cors = require("cors");
 const path = require("path");
 const fs = require("fs");
 
-const server = jsonServer.create();
+const app = express();
 const dbPath = path.join(__dirname, "db.json");
-const router = jsonServer.router(dbPath);
-const middlewares = jsonServer.defaults();
-
 const PORT = process.env.PORT || 3000;
 
-// Default middlewares (CORS, logger, static, etc.)
-server.use(middlewares);
+// Middlewares
+app.use(cors());
+app.use(express.json());
 
-// Parse JSON body for POST/PUT/PATCH
-server.use(jsonServer.bodyParser);
+// Helper: read db
+function readDb() {
+  return JSON.parse(fs.readFileSync(dbPath, "utf-8"));
+}
+
+// Helper: write db
+function writeDb(db) {
+  fs.writeFileSync(dbPath, JSON.stringify(db, null, 2));
+}
 
 // ============================================
-// Custom Route: GET /accounts/:account_id
-// Lookup a single account by account_id (path param)
+//  ACCOUNTS ROUTES
 // ============================================
-server.get("/accounts/:account_id", (req, res) => {
-  const db = JSON.parse(fs.readFileSync(dbPath, "utf-8"));
-  const account = db.accounts.find(
-    (a) => a.account_id === req.params.account_id
-  );
+
+// GET /accounts - List all or filter by query params
+app.get("/accounts", (req, res) => {
+  const db = readDb();
+  let results = db.accounts;
+
+  if (req.query.account_name) {
+    results = results.filter((a) =>
+      a.account_name.toLowerCase().includes(req.query.account_name.toLowerCase())
+    );
+  }
+  if (req.query.account_type) {
+    results = results.filter(
+      (a) => a.account_type.toLowerCase() === req.query.account_type.toLowerCase()
+    );
+  }
+  if (req.query.account_id) {
+    results = results.filter((a) => a.account_id === req.query.account_id);
+  }
+
+  res.json(results);
+});
+
+// GET /accounts/:account_id - Lookup by path param
+app.get("/accounts/:account_id", (req, res) => {
+  const db = readDb();
+  const account = db.accounts.find((a) => a.account_id === req.params.account_id);
 
   if (account) {
     res.json(account);
@@ -32,42 +59,9 @@ server.get("/accounts/:account_id", (req, res) => {
   }
 });
 
-// ============================================
-// Custom Route: GET /accounts?account_name=Jane&account_type=savings
-// Filter accounts by any query parameter
-// ============================================
-server.get("/accounts", (req, res) => {
-  const db = JSON.parse(fs.readFileSync(dbPath, "utf-8"));
-  let results = db.accounts;
-
-  // Filter by account_name (partial, case-insensitive match)
-  if (req.query.account_name) {
-    results = results.filter((a) =>
-      a.account_name.toLowerCase().includes(req.query.account_name.toLowerCase())
-    );
-  }
-
-  // Filter by account_type (exact match, case-insensitive)
-  if (req.query.account_type) {
-    results = results.filter(
-      (a) => a.account_type.toLowerCase() === req.query.account_type.toLowerCase()
-    );
-  }
-
-  // Filter by account_id (exact match)
-  if (req.query.account_id) {
-    results = results.filter((a) => a.account_id === req.query.account_id);
-  }
-
-  res.json(results);
-});
-
-// ============================================
-// Custom Route: POST /accounts
-// Create a new account
-// ============================================
-server.post("/accounts", (req, res) => {
-  const db = JSON.parse(fs.readFileSync(dbPath, "utf-8"));
+// POST /accounts - Create new account
+app.post("/accounts", (req, res) => {
+  const db = readDb();
   const newAccount = {
     id: db.accounts.length > 0 ? Math.max(...db.accounts.map((a) => a.id)) + 1 : 1,
     account_id: req.body.account_id || String(1000 + db.accounts.length + 1),
@@ -77,19 +71,14 @@ server.post("/accounts", (req, res) => {
   };
 
   db.accounts.push(newAccount);
-  fs.writeFileSync(dbPath, JSON.stringify(db, null, 2));
+  writeDb(db);
   res.status(201).json(newAccount);
 });
 
-// ============================================
-// Custom Route: PUT /accounts/:account_id
-// Update an existing account by account_id
-// ============================================
-server.put("/accounts/:account_id", (req, res) => {
-  const db = JSON.parse(fs.readFileSync(dbPath, "utf-8"));
-  const index = db.accounts.findIndex(
-    (a) => a.account_id === req.params.account_id
-  );
+// PUT /accounts/:account_id - Update account
+app.put("/accounts/:account_id", (req, res) => {
+  const db = readDb();
+  const index = db.accounts.findIndex((a) => a.account_id === req.params.account_id);
 
   if (index === -1) {
     return res.status(404).json({ error: "Account not found" });
@@ -102,40 +91,183 @@ server.put("/accounts/:account_id", (req, res) => {
     account_id: db.accounts[index].account_id,
   };
 
-  fs.writeFileSync(dbPath, JSON.stringify(db, null, 2));
+  writeDb(db);
   res.json(db.accounts[index]);
 });
 
-// ============================================
-// Custom Route: DELETE /accounts/:account_id
-// Delete an account by account_id
-// ============================================
-server.delete("/accounts/:account_id", (req, res) => {
-  const db = JSON.parse(fs.readFileSync(dbPath, "utf-8"));
-  const index = db.accounts.findIndex(
-    (a) => a.account_id === req.params.account_id
-  );
+// DELETE /accounts/:account_id - Delete account
+app.delete("/accounts/:account_id", (req, res) => {
+  const db = readDb();
+  const index = db.accounts.findIndex((a) => a.account_id === req.params.account_id);
 
   if (index === -1) {
     return res.status(404).json({ error: "Account not found" });
   }
 
   const deleted = db.accounts.splice(index, 1);
-  fs.writeFileSync(dbPath, JSON.stringify(db, null, 2));
+  writeDb(db);
   res.json({ message: "Account deleted", account: deleted[0] });
 });
 
 // ============================================
-// Start Server
+//  CARDS ROUTES
 // ============================================
-server.listen(PORT, () => {
+
+// GET /cards - List all or filter by query params
+app.get("/cards", (req, res) => {
+  const db = readDb();
+  let results = db.cards;
+
+  if (req.query.name) {
+    results = results.filter((c) =>
+      c.name.toLowerCase().includes(req.query.name.toLowerCase())
+    );
+  }
+  if (req.query.cardType) {
+    results = results.filter(
+      (c) => c.cardType.toLowerCase() === req.query.cardType.toLowerCase()
+    );
+  }
+  if (req.query.deliveryStatus) {
+    results = results.filter(
+      (c) => c.deliveryStatus.toLowerCase() === req.query.deliveryStatus.toLowerCase()
+    );
+  }
+  if (req.query.consignmentNumber) {
+    results = results.filter((c) => c.consignmentNumber === req.query.consignmentNumber);
+  }
+  if (req.query.gender) {
+    results = results.filter(
+      (c) => c.gender.toLowerCase() === req.query.gender.toLowerCase()
+    );
+  }
+  if (req.query.email) {
+    results = results.filter((c) => c.email === req.query.email);
+  }
+  if (req.query.cardID) {
+    results = results.filter((c) => c.cardID === req.query.cardID);
+  }
+
+  res.json(results);
+});
+
+// GET /cards/:cardID - Lookup by path param
+app.get("/cards/:cardID", (req, res) => {
+  const db = readDb();
+  const card = db.cards.find((c) => c.cardID === req.params.cardID);
+
+  if (card) {
+    res.json(card);
+  } else {
+    res.status(404).json({ error: "Card not found" });
+  }
+});
+
+// POST /cards - Create new card
+app.post("/cards", (req, res) => {
+  const db = readDb();
+  const newCard = {
+    id: db.cards.length > 0 ? Math.max(...db.cards.map((c) => c.id)) + 1 : 1,
+    cardID: req.body.cardID || "",
+    cardType: req.body.cardType || "Visa",
+    name: req.body.name || "New Cardholder",
+    email: req.body.email || "",
+    contactNumber: req.body.contactNumber || "",
+    gender: req.body.gender || "",
+    consignmentNumber: req.body.consignmentNumber || "",
+    deliveryStatus: req.body.deliveryStatus || "pending",
+  };
+
+  db.cards.push(newCard);
+  writeDb(db);
+  res.status(201).json(newCard);
+});
+
+// PUT /cards/:cardID - Update card
+app.put("/cards/:cardID", (req, res) => {
+  const db = readDb();
+  const index = db.cards.findIndex((c) => c.cardID === req.params.cardID);
+
+  if (index === -1) {
+    return res.status(404).json({ error: "Card not found" });
+  }
+
+  db.cards[index] = {
+    ...db.cards[index],
+    ...req.body,
+    id: db.cards[index].id,
+    cardID: db.cards[index].cardID,
+  };
+
+  writeDb(db);
+  res.json(db.cards[index]);
+});
+
+// DELETE /cards/:cardID - Delete card
+app.delete("/cards/:cardID", (req, res) => {
+  const db = readDb();
+  const index = db.cards.findIndex((c) => c.cardID === req.params.cardID);
+
+  if (index === -1) {
+    return res.status(404).json({ error: "Card not found" });
+  }
+
+  const deleted = db.cards.splice(index, 1);
+  writeDb(db);
+  res.json({ message: "Card deleted", card: deleted[0] });
+});
+
+// ============================================
+//  ROOT - API Info
+// ============================================
+app.get("/", (req, res) => {
+  res.json({
+    message: "Kore.ai Mock API Server",
+    collections: {
+      accounts: "/accounts",
+      cards: "/cards",
+    },
+    examples: {
+      accounts: {
+        list_all: "GET /accounts",
+        path_param: "GET /accounts/1001",
+        query_by_name: "GET /accounts?account_name=Jane",
+        query_by_type: "GET /accounts?account_type=savings",
+      },
+      cards: {
+        list_all: "GET /cards",
+        path_param: "GET /cards/1234567890123456",
+        query_by_name: "GET /cards?name=Rajesh",
+        query_by_type: "GET /cards?cardType=Visa",
+        query_by_status: "GET /cards?deliveryStatus=delivered",
+        query_by_consignment: "GET /cards?consignmentNumber=CN12345",
+      },
+    },
+  });
+});
+
+// ============================================
+//  Start Server
+// ============================================
+app.listen(PORT, () => {
   console.log(`Mock API Server is running on port ${PORT}`);
-  console.log(`Endpoints available:`);
-  console.log(`  GET    /accounts                  - List all accounts`);
-  console.log(`  GET    /accounts/:account_id       - Get account by ID (path param)`);
-  console.log(`  GET    /accounts?account_name=Jane  - Filter by name (query param)`);
-  console.log(`  GET    /accounts?account_type=savings - Filter by type (query param)`);
-  console.log(`  POST   /accounts                  - Create new account`);
-  console.log(`  PUT    /accounts/:account_id       - Update account`);
-  console.log(`  DELETE /accounts/:account_id       - Delete account`);
+  console.log(`\nEndpoints available:`);
+  console.log(`\n  --- ACCOUNTS ---`);
+  console.log(`  GET    /accounts                      - List all accounts`);
+  console.log(`  GET    /accounts/:account_id           - Get by ID (path param)`);
+  console.log(`  GET    /accounts?account_name=Jane      - Filter by name`);
+  console.log(`  GET    /accounts?account_type=savings   - Filter by type`);
+  console.log(`  POST   /accounts                      - Create account`);
+  console.log(`  PUT    /accounts/:account_id           - Update account`);
+  console.log(`  DELETE /accounts/:account_id           - Delete account`);
+  console.log(`\n  --- CARDS ---`);
+  console.log(`  GET    /cards                          - List all cards`);
+  console.log(`  GET    /cards/:cardID                   - Get by cardID (path param)`);
+  console.log(`  GET    /cards?name=Rajesh               - Filter by name`);
+  console.log(`  GET    /cards?cardType=Visa              - Filter by card type`);
+  console.log(`  GET    /cards?deliveryStatus=delivered   - Filter by status`);
+  console.log(`  GET    /cards?consignmentNumber=CN12345  - Filter by consignment`);
+  console.log(`  POST   /cards                          - Create card`);
+  console.log(`  PUT    /cards/:cardID                   - Update card`);
+  console.log(`  DELETE /cards/:cardID                   - Delete card`);
 });

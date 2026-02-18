@@ -126,5 +126,205 @@
       "account_type": "current",
       "balance": "203000"
     }
+  ],
+  "cards": [
+    {
+      "id": 1,
+      "cardID": "1234567890123456",
+      "cardType": "Visa",
+      "name": "Rajesh Kumar",
+      "email": "rajesh.kumar@email.com",
+      "contactNumber": "+919876543210",
+      "gender": "Male",
+      "consignmentNumber": "CN12345",
+      "deliveryStatus": "delivered"
+    },
+    {
+      "id": 2,
+      "cardID": "2345678901234567",
+      "cardType": "MasterCard",
+      "name": "Priya Sharma",
+      "email": "priya.sharma@email.com",
+      "contactNumber": "+919876543211",
+      "gender": "Female",
+      "consignmentNumber": "CN12346",
+      "deliveryStatus": "in-transit"
+    },
+    {
+      "id": 3,
+      "cardID": "3456789012345678",
+      "cardType": "Visa",
+      "name": "Amit Patel",
+      "email": "amit.patel@email.com",
+      "contactNumber": "+919876543212",
+      "gender": "Male",
+      "consignmentNumber": "CN12347",
+      "deliveryStatus": "pending"
+    },
+    {
+      "id": 4,
+      "cardID": "4567890123456789",
+      "cardType": "RuPay",
+      "name": "Sneha Reddy",
+      "email": "sneha.reddy@email.com",
+      "contactNumber": "+919876543213",
+      "gender": "Female",
+      "consignmentNumber": "CN12348",
+      "deliveryStatus": "delivered"
+    },
+    {
+      "id": 5,
+      "cardID": "5678901234567890",
+      "cardType": "MasterCard",
+      "name": "Vikram Singh",
+      "email": "vikram.singh@email.com",
+      "contactNumber": "+919876543214",
+      "gender": "Male",
+      "consignmentNumber": "CN12349",
+      "deliveryStatus": "in-transit"
+    },
+    {
+      "id": 6,
+      "cardID": "6789012345678901",
+      "cardType": "Visa",
+      "name": "Ananya Gupta",
+      "email": "ananya.gupta@email.com",
+      "contactNumber": "+919876543215",
+      "gender": "Female",
+      "consignmentNumber": "CN12350",
+      "deliveryStatus": "pending"
+    },
+    {
+      "id": 7,
+      "cardID": "7890123456789012",
+      "cardType": "RuPay",
+      "name": "John Doe",
+      "email": "john.doe@email.com",
+      "contactNumber": "+14155551234",
+      "gender": "Male",
+      "consignmentNumber": "CN12351",
+      "deliveryStatus": "delivered"
+    },
+    {
+      "id": 8,
+      "cardID": "8901234567890123",
+      "cardType": "MasterCard",
+      "name": "Meera Iyer",
+      "email": "meera.iyer@email.com",
+      "contactNumber": "+919876543216",
+      "gender": "Female",
+      "consignmentNumber": "CN12352",
+      "deliveryStatus": "in-transit"
+    },
+    {
+      "id": 9,
+      "cardID": "9012345678901234",
+      "cardType": "Visa",
+      "name": "David Lee",
+      "email": "david.lee@email.com",
+      "contactNumber": "+14155551235",
+      "gender": "Male",
+      "consignmentNumber": "CN12353",
+      "deliveryStatus": "delivered"
+    },
+    {
+      "id": 10,
+      "cardID": "1023456789012345",
+      "cardType": "RuPay",
+      "name": "Kavita Desai",
+      "email": "kavita.desai@email.com",
+      "contactNumber": "+919876543217",
+      "gender": "Female",
+      "consignmentNumber": "CN12354",
+      "deliveryStatus": "pending"
+    },
+    {
+      "id": 11,
+      "cardID": "1123456789012345",
+      "cardType": "Visa",
+      "name": "Ravi Kumar",
+      "email": "ravi.kumar@email.com",
+      "contactNumber": "+919876543218",
+      "gender": "Male",
+      "consignmentNumber": "CN12355",
+      "deliveryStatus": "in-transit"
+    },
+    {
+      "id": 12,
+      "cardID": "1223456789012345",
+      "cardType": "MasterCard",
+      "name": "Lisa Chen",
+      "email": "lisa.chen@email.com",
+      "contactNumber": "+14155551236",
+      "gender": "Female",
+      "consignmentNumber": "CN12356",
+      "deliveryStatus": "delivered"
+    },
+    {
+      "id": 13,
+      "cardID": "1323456789012345",
+      "cardType": "Visa",
+      "name": "Rajesh Nair",
+      "email": "rajesh.nair@email.com",
+      "contactNumber": "+919876543219",
+      "gender": "Male",
+      "consignmentNumber": "CN12357",
+      "deliveryStatus": "pending"
+    },
+    {
+      "id": 14,
+      "cardID": "1423456789012345",
+      "cardType": "RuPay",
+      "name": "Emily Johnson",
+      "email": "emily.johnson@email.com",
+      "contactNumber": "+14155551237",
+      "gender": "Female",
+      "consignmentNumber": "CN12358",
+      "deliveryStatus": "delivered"
+    },
+    {
+      "id": 15,
+      "cardID": "1523456789012345",
+      "cardType": "MasterCard",
+      "name": "Michael Brown",
+      "email": "michael.brown@email.com",
+      "contactNumber": "+14155551238",
+      "gender": "Male",
+      "consignmentNumber": "CN12359",
+      "deliveryStatus": "in-transit"
+    },
+    {
+      "id": 16,
+      "cardID": "1623456789012345",
+      "cardType": "Visa",
+      "name": "Sarah Wilson",
+      "email": "sarah.wilson@email.com",
+      "contactNumber": "+14155551239",
+      "gender": "Female",
+      "consignmentNumber": "CN12360",
+      "deliveryStatus": "delivered"
+    },
+    {
+      "id": 17,
+      "cardID": "1723456789012345",
+      "cardType": "RuPay",
+      "name": "James Anderson",
+      "email": "james.anderson@email.com",
+      "contactNumber": "+14155551240",
+      "gender": "Male",
+      "consignmentNumber": "CN12361",
+      "deliveryStatus": "pending"
+    },
+    {
+      "id": 18,
+      "cardID": "1823456789012345",
+      "cardType": "MasterCard",
+      "name": "Jane Smith",
+      "email": "jane.smith@email.com",
+      "contactNumber": "+14155551241",
+      "gender": "Female",
+      "consignmentNumber": "CN12362",
+      "deliveryStatus": "in-transit"
+    }
   ]
 }
