@@ -218,6 +218,104 @@ app.delete("/cards/:cardID", (req, res) => {
 });
 
 // ============================================
+//  CARDDETAILS ROUTES
+// ============================================
+
+// GET /carddetails - List all or filter by query params
+app.get("/carddetails", (req, res) => {
+  const db = readDb();
+  let results = db.carddetails;
+
+  if (req.query.name) {
+    results = results.filter((c) =>
+      c.name.toLowerCase().includes(req.query.name.toLowerCase())
+    );
+  }
+  if (req.query.cardType) {
+    results = results.filter(
+      (c) => c.cardType.toLowerCase() === req.query.cardType.toLowerCase()
+    );
+  }
+  if (req.query.gender) {
+    results = results.filter(
+      (c) => c.gender.toLowerCase() === req.query.gender.toLowerCase()
+    );
+  }
+  if (req.query.email) {
+    results = results.filter((c) => c.email === req.query.email);
+  }
+  if (req.query.cardID) {
+    results = results.filter((c) => c.cardID === req.query.cardID);
+  }
+
+  res.json(results);
+});
+
+// GET /carddetails/:cardID - Lookup by path param
+app.get("/carddetails/:cardID", (req, res) => {
+  const db = readDb();
+  const card = db.carddetails.find((c) => c.cardID === req.params.cardID);
+
+  if (card) {
+    res.json(card);
+  } else {
+    res.status(404).json({ error: "Card detail not found" });
+  }
+});
+
+// POST /carddetails - Create new card detail
+app.post("/carddetails", (req, res) => {
+  const db = readDb();
+  const newCard = {
+    id: db.carddetails.length > 0 ? Math.max(...db.carddetails.map((c) => c.id)) + 1 : 1,
+    cardID: req.body.cardID || String(db.carddetails.length + 1),
+    cardType: req.body.cardType || "VISA",
+    name: req.body.name || "New Cardholder",
+    email: req.body.email || "",
+    contactNumber: req.body.contactNumber || "",
+    gender: req.body.gender || "",
+  };
+
+  db.carddetails.push(newCard);
+  writeDb(db);
+  res.status(201).json(newCard);
+});
+
+// PUT /carddetails/:cardID - Update card detail
+app.put("/carddetails/:cardID", (req, res) => {
+  const db = readDb();
+  const index = db.carddetails.findIndex((c) => c.cardID === req.params.cardID);
+
+  if (index === -1) {
+    return res.status(404).json({ error: "Card detail not found" });
+  }
+
+  db.carddetails[index] = {
+    ...db.carddetails[index],
+    ...req.body,
+    id: db.carddetails[index].id,
+    cardID: db.carddetails[index].cardID,
+  };
+
+  writeDb(db);
+  res.json(db.carddetails[index]);
+});
+
+// DELETE /carddetails/:cardID - Delete card detail
+app.delete("/carddetails/:cardID", (req, res) => {
+  const db = readDb();
+  const index = db.carddetails.findIndex((c) => c.cardID === req.params.cardID);
+
+  if (index === -1) {
+    return res.status(404).json({ error: "Card detail not found" });
+  }
+
+  const deleted = db.carddetails.splice(index, 1);
+  writeDb(db);
+  res.json({ message: "Card detail deleted", carddetail: deleted[0] });
+});
+
+// ============================================
 //  ROOT - API Info
 // ============================================
 app.get("/", (req, res) => {
@@ -226,6 +324,7 @@ app.get("/", (req, res) => {
     collections: {
       accounts: "/accounts",
       cards: "/cards",
+      carddetails: "/carddetails",
     },
     examples: {
       accounts: {
@@ -241,6 +340,13 @@ app.get("/", (req, res) => {
         query_by_type: "GET /cards?cardType=Visa",
         query_by_status: "GET /cards?deliveryStatus=delivered",
         query_by_consignment: "GET /cards?consignmentNumber=CN12345",
+      },
+      carddetails: {
+        list_all: "GET /carddetails",
+        path_param: "GET /carddetails/1",
+        query_by_name: "GET /carddetails?name=Suman",
+        query_by_type: "GET /carddetails?cardType=VISA",
+        query_by_gender: "GET /carddetails?gender=Male",
       },
     },
   });
@@ -270,4 +376,13 @@ app.listen(PORT, () => {
   console.log(`  POST   /cards                          - Create card`);
   console.log(`  PUT    /cards/:cardID                   - Update card`);
   console.log(`  DELETE /cards/:cardID                   - Delete card`);
+  console.log(`\n  --- CARDDETAILS ---`);
+  console.log(`  GET    /carddetails                     - List all card details`);
+  console.log(`  GET    /carddetails/:cardID              - Get by cardID (path param)`);
+  console.log(`  GET    /carddetails?name=Suman            - Filter by name`);
+  console.log(`  GET    /carddetails?cardType=VISA          - Filter by card type`);
+  console.log(`  GET    /carddetails?gender=Male            - Filter by gender`);
+  console.log(`  POST   /carddetails                     - Create card detail`);
+  console.log(`  PUT    /carddetails/:cardID              - Update card detail`);
+  console.log(`  DELETE /carddetails/:cardID              - Delete card detail`);
 });

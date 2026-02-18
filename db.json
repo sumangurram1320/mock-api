@@ -326,5 +326,169 @@
       "consignmentNumber": "CN12362",
       "deliveryStatus": "in-transit"
     }
+  ],
+  "carddetails": [
+    {
+      "id": 1,
+      "cardID": "1",
+      "cardType": "VISA",
+      "name": "Suman Kumar Gurram",
+      "email": "sk@kore.com",
+      "contactNumber": "+919879879876",
+      "gender": "Male"
+    },
+    {
+      "id": 2,
+      "cardID": "2",
+      "cardType": "MASTERCARD",
+      "name": "Priya Sharma",
+      "email": "priya.sharma@kore.com",
+      "contactNumber": "+919876543211",
+      "gender": "Female"
+    },
+    {
+      "id": 3,
+      "cardID": "3",
+      "cardType": "VISA",
+      "name": "Amit Patel",
+      "email": "amit.patel@kore.com",
+      "contactNumber": "+919876543212",
+      "gender": "Male"
+    },
+    {
+      "id": 4,
+      "cardID": "4",
+      "cardType": "RUPAY",
+      "name": "Sneha Reddy",
+      "email": "sneha.reddy@kore.com",
+      "contactNumber": "+919876543213",
+      "gender": "Female"
+    },
+    {
+      "id": 5,
+      "cardID": "5",
+      "cardType": "MASTERCARD",
+      "name": "Vikram Singh",
+      "email": "vikram.singh@kore.com",
+      "contactNumber": "+919876543214",
+      "gender": "Male"
+    },
+    {
+      "id": 6,
+      "cardID": "6",
+      "cardType": "VISA",
+      "name": "Ananya Gupta",
+      "email": "ananya.gupta@kore.com",
+      "contactNumber": "+919876543215",
+      "gender": "Female"
+    },
+    {
+      "id": 7,
+      "cardID": "7",
+      "cardType": "RUPAY",
+      "name": "Rajesh Nair",
+      "email": "rajesh.nair@kore.com",
+      "contactNumber": "+919876543216",
+      "gender": "Male"
+    },
+    {
+      "id": 8,
+      "cardID": "8",
+      "cardType": "MASTERCARD",
+      "name": "Meera Iyer",
+      "email": "meera.iyer@kore.com",
+      "contactNumber": "+919876543217",
+      "gender": "Female"
+    },
+    {
+      "id": 9,
+      "cardID": "9",
+      "cardType": "VISA",
+      "name": "Ravi Kumar",
+      "email": "ravi.kumar@kore.com",
+      "contactNumber": "+919876543218",
+      "gender": "Male"
+    },
+    {
+      "id": 10,
+      "cardID": "10",
+      "cardType": "RUPAY",
+      "name": "Kavita Desai",
+      "email": "kavita.desai@kore.com",
+      "contactNumber": "+919876543219",
+      "gender": "Female"
+    },
+    {
+      "id": 11,
+      "cardID": "11",
+      "cardType": "VISA",
+      "name": "John Doe",
+      "email": "john.doe@kore.com",
+      "contactNumber": "+14155551234",
+      "gender": "Male"
+    },
+    {
+      "id": 12,
+      "cardID": "12",
+      "cardType": "MASTERCARD",
+      "name": "Lisa Chen",
+      "email": "lisa.chen@kore.com",
+      "contactNumber": "+14155551235",
+      "gender": "Female"
+    },
+    {
+      "id": 13,
+      "cardID": "13",
+      "cardType": "VISA",
+      "name": "David Lee",
+      "email": "david.lee@kore.com",
+      "contactNumber": "+14155551236",
+      "gender": "Male"
+    },
+    {
+      "id": 14,
+      "cardID": "14",
+      "cardType": "RUPAY",
+      "name": "Emily Johnson",
+      "email": "emily.johnson@kore.com",
+      "contactNumber": "+14155551237",
+      "gender": "Female"
+    },
+    {
+      "id": 15,
+      "cardID": "15",
+      "cardType": "MASTERCARD",
+      "name": "Michael Brown",
+      "email": "michael.brown@kore.com",
+      "contactNumber": "+14155551238",
+      "gender": "Male"
+    },
+    {
+      "id": 16,
+      "cardID": "16",
+      "cardType": "VISA",
+      "name": "Sarah Wilson",
+      "email": "sarah.wilson@kore.com",
+      "contactNumber": "+14155551239",
+      "gender": "Female"
+    },
+    {
+      "id": 17,
+      "cardID": "17",
+      "cardType": "RUPAY",
+      "name": "James Anderson",
+      "email": "james.anderson@kore.com",
+      "contactNumber": "+14155551240",
+      "gender": "Male"
+    },
+    {
+      "id": 18,
+      "cardID": "18",
+      "cardType": "MASTERCARD",
+      "name": "Jane Smith",
+      "email": "jane.smith@kore.com",
+      "contactNumber": "+14155551241",
+      "gender": "Female"
+    }
   ]
 }
