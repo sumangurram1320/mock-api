@@ -1,0 +1,130 @@
+{
+  "accounts": [
+    {
+      "id": 1,
+      "account_id": "1001",
+      "account_name": "Jane Smith",
+      "account_type": "savings",
+      "balance": "69400"
+    },
+    {
+      "id": 2,
+      "account_id": "1002",
+      "account_name": "John Doe",
+      "account_type": "current",
+      "balance": "125000"
+    },
+    {
+      "id": 3,
+      "account_id": "1003",
+      "account_name": "Priya Sharma",
+      "account_type": "savings",
+      "balance": "45200"
+    },
+    {
+      "id": 4,
+      "account_id": "1004",
+      "account_name": "Ravi Kumar",
+      "account_type": "current",
+      "balance": "230500"
+    },
+    {
+      "id": 5,
+      "account_id": "1005",
+      "account_name": "Emily Johnson",
+      "account_type": "savings",
+      "balance": "18750"
+    },
+    {
+      "id": 6,
+      "account_id": "1006",
+      "account_name": "Amit Patel",
+      "account_type": "current",
+      "balance": "97800"
+    },
+    {
+      "id": 7,
+      "account_id": "1007",
+      "account_name": "Sarah Wilson",
+      "account_type": "savings",
+      "balance": "56300"
+    },
+    {
+      "id": 8,
+      "account_id": "1008",
+      "account_name": "Vikram Singh",
+      "account_type": "current",
+      "balance": "310000"
+    },
+    {
+      "id": 9,
+      "account_id": "1009",
+      "account_name": "Lisa Chen",
+      "account_type": "savings",
+      "balance": "82100"
+    },
+    {
+      "id": 10,
+      "account_id": "1010",
+      "account_name": "Rajesh Nair",
+      "account_type": "current",
+      "balance": "44500"
+    },
+    {
+      "id": 11,
+      "account_id": "1011",
+      "account_name": "Michael Brown",
+      "account_type": "savings",
+      "balance": "29900"
+    },
+    {
+      "id": 12,
+      "account_id": "1012",
+      "account_name": "Sneha Reddy",
+      "account_type": "current",
+      "balance": "175000"
+    },
+    {
+      "id": 13,
+      "account_id": "1013",
+      "account_name": "David Lee",
+      "account_type": "savings",
+      "balance": "63400"
+    },
+    {
+      "id": 14,
+      "account_id": "1014",
+      "account_name": "Ananya Gupta",
+      "account_type": "current",
+      "balance": "88200"
+    },
+    {
+      "id": 15,
+      "account_id": "1015",
+      "account_name": "Robert Taylor",
+      "account_type": "savings",
+      "balance": "112000"
+    },
+    {
+      "id": 16,
+      "account_id": "1016",
+      "account_name": "Meera Iyer",
+      "account_type": "current",
+      "balance": "56700"
+    },
+    {
+      "id": 17,
+      "account_id": "1017",
+      "account_name": "James Anderson",
+      "account_type": "savings",
+      "balance": "37800"
+    },
+    {
+      "id": 18,
+      "account_id": "1018",
+      "account_name": "Kavita Desai",
+      "account_type": "current",
+      "balance": "203000"
+    }
+  ]
+}
